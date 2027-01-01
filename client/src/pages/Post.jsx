@@ -13,17 +13,17 @@ const Post = () => {
 
   async function getPost(postId) {
     await axios
-      .get(`http://localhost:8080/api/posts/${postId}`, {
+      .get(`/api/posts/${postId}`, {
         headers: {
           'Authorization': `Bearer ${user}`
         }
       })
       .then((res) => {
-        console.log(res.data)
+        
         setPostData(res.data)
       })
       .catch((err) => {
-        console.log(err)
+        
       })
   }
 

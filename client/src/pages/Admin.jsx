@@ -33,7 +33,7 @@ const Admin = () => {
   
   async function getPosts() {
     await axios
-      .get(`http://localhost:8080/api/posts/`, {
+      .get(`/api/posts/`, {
         headers: {
           'Authorization': `Bearer ${user}`,
         }
@@ -46,7 +46,7 @@ const Admin = () => {
         
       })
       .catch((err) => {
-        console.log(err)
+        
       })
   }
 
@@ -57,12 +57,12 @@ const Admin = () => {
     try {
 
 
-        await axios.delete(`http://localhost:8080/api/posts/${id}`, {
+        await axios.delete(`/api/posts/${id}`, {
             headers: {
               'Authorization': `Bearer ${user}`,
             }}, ).then((res) => {
-              console.log(res)
-              if (res.status = '200'){
+              
+              if (res.status === 200){
                 window.alert('Post successfully deleted')
               } else{
               window.alert('Unable to delete the post!')}
@@ -70,7 +70,7 @@ const Admin = () => {
     // Fetch user function here so we can refetch posts after deletion
     
     } catch (error) {
-        console.log(error)
+        
     }
     
     }
@@ -78,7 +78,7 @@ const Admin = () => {
 
     const getPost = async (id) => {
       try{
-      await axios.get(`http://localhost:8080/api/posts/${id}`, {
+      await axios.get(`/api/posts/${id}`, {
 
         headers: {
           'Authorization': `Bearer ${user}`
@@ -91,13 +91,13 @@ const Admin = () => {
 
         setPostData(res.data)
         setPostId(res.data._id)
-        console.log(postData)
+        
 
       })
 
       }
       catch(error){
-        console.log(error)
+        
       }
 
  }
@@ -106,7 +106,7 @@ const Admin = () => {
 const handleEdit = (id) => {
 
   getPost(id)
-  console.log('This is the post ID saved from the click' + '' + postId)
+  
   navigate(`/posts/edit/${id}`)
   
 } 

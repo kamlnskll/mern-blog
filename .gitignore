@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+graphify-out/
+*.token
+*.pem
+*.key
+vault-keys*.json
+client/build/
+client/dist/
+coverage/
+.DS_Store

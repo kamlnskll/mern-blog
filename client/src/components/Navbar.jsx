@@ -29,10 +29,10 @@ const checkUser = () => {
   // Check local storage for user and set user flag to true
   const token = localStorage.getItem('token')
   if(token && isUser){
-console.log('Token is found, user is logged in')
+
 
   } else{
-console.log('Token is not found, user not logged in')
+
   }
 }
 

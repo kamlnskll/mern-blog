@@ -18,12 +18,12 @@ const navigate = useNavigate()
 
     if(validator.isEmail(email)){
     axios
-      .post(`http://localhost:8080/api/users/login`, {
+      .post(`/api/users/login`, {
         email: email,
         password: password,
       })
       .then(function (response) {
-        console.log(response)
+        
         const token = response.data.token
         const isAdmin = response.data.isAdmin
           // Save user json data to localStorage
@@ -40,7 +40,7 @@ const navigate = useNavigate()
         
       })
       .catch(function (error) {
-        console.log(error)
+        
         setErrorMessage('Invalid credentials')
     setTimeout(() => {
       setErrorMessage('')

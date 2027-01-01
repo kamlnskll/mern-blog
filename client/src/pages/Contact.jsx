@@ -19,7 +19,7 @@ const contactFormDetails = {
   'Message Body': body,
 } 
 if(validator.isEmail(email)){
-console.log(contactFormDetails)
+
 window.alert(Object.values(contactFormDetails))
 } else{
 window.alert('Please fill out all fields correctly')

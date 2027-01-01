@@ -1,65 +1,28 @@
 {
-  
-  "name": "bookingapp",
-  
+  "name": "mern-blog-api",
   "version": "1.0.0",
-  
-  "description": "",
-  
-  "main": "index.js",
-  
+  "private": true,
   "type": "module",
-  
-  "scripts": {
-  
-    
-  "start": "nodemon index.js"
-  
+  "main": "index.js",
+  "engines": {
+    "node": ">=24"
   },
-  
-  "keywords": [],
-  
-  "author": "",
-  
-  "license": "ISC",
-  
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "seed:admin": "node --env-file-if-exists=.env scripts/seed-admin.js",
+    "test": "node --test"
+  },
   "dependencies": {
-  
-    
-  "-": "^0.0.1",
-  
-    
-  "bcrypt": "^5.0.1",
-  
-    
-  "body-parser": "^1.20.0",
-  
-    
-  "cookie-parser": "^1.4.6",
-  
-    
-  "cors": "^2.8.5",
-  
-    
-  "dotenv": "^16.0.1",
-  
-    
-  "express": "^4.18.1",
-  
-    
-  "express-async-handler": "^1.2.0",
-  
-    
-  "g": "^2.0.1",
-  
-    
-  "jsonwebtoken": "^8.5.1",
-  
-    
-  "mongoose": "^6.4.4",
-  
-    
-  "nodemon": "^2.0.19"
-  
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.14.2"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }

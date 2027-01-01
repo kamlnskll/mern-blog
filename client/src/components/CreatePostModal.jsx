@@ -17,7 +17,7 @@ const [showModal, setShowModal] = useState(false)
 
 const PostSubmit = async () => {
 
-await axios.post('http://localhost:8080/api/posts/', {
+await axios.post('/api/posts/', {
   img: url,
   title: title,
   shortDesc: desc,
@@ -28,10 +28,10 @@ await axios.post('http://localhost:8080/api/posts/', {
   }
 }).then(function(response){
   setShowModal(false)
-  console.log(response)
+  
 }).catch(function(error){
 
-  console.log(error)
+  
 })
 
 

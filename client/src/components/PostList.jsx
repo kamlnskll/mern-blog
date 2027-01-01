@@ -17,7 +17,7 @@ const PostList = () => {
 
   async function getPosts() {
     await axios
-      .get(`http://localhost:8080/api/posts/`, {
+      .get(`/api/posts/`, {
         headers: {
           'Authorization': `Bearer ${user}`
         }
@@ -25,10 +25,10 @@ const PostList = () => {
       .then((res) => {
         // console.log(res.data)
         setPosts(res.data)
-        console.log(posts)
+        
       })
       .catch((err) => {
-        console.log(err)
+        
       })
   }
 

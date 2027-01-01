@@ -3,13 +3,10 @@ import React from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import validator from 'validator'
+import { useAuthContext } from '../hooks/useAuthContext'
 
 const Register = () => {
 
-const handleClick = () => {
-setIsAdmin(!isAdmin)
-console.log(!isAdmin)
-}
 
 
 // const emailValidation = () => {
@@ -27,12 +24,12 @@ console.log(!isAdmin)
 
 
 const navigate = useNavigate()
+  const { dispatch } = useAuthContext()
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [isAdmin, setIsAdmin] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
  
 
@@ -40,26 +37,26 @@ const handleRegister = async () => {
 
   if(validator.isEmail(email)){
     await axios
-      .post(`http://localhost:8080/api/users/register`, {
+      .post(`/api/users/register`, {
         firstName: firstName,
         lastName: lastName,
         email: email,
-        password: password,
-      isAdmin: isAdmin
+        password: password
       })
       .then(function (response) {
-        console.log(response)
-        const token = response.data.token
+        
+        const { token, isAdmin } = response.data
           // Save user json data to localStorage
           localStorage.setItem('token', JSON.stringify(token))
           localStorage.setItem('isAdmin', JSON.stringify(isAdmin))
 
           // Navigate to home page on successful login
+          dispatch({ type: 'LOGIN', payload: token })
           navigate('/')
       })
       .catch(function (error) {
-        console.log(error)
-        setErrorMessage('Please fill out all fields')
+        
+        setErrorMessage(error.response?.data?.error ?? 'Registration failed')
     setTimeout(() => {
       setErrorMessage('')
     }, 3500)
@@ -140,10 +137,6 @@ Email<h1 className='ml-4 text-red-600 text-sm font-semibold text-center'>{errorM
             </label>
 
             <div class="form-control">
-  <label class="label cursor-pointer mx-auto gap-4 mt-4">
-    <span class="label-text">Check this box to create an Admin user</span> 
-    <input type="checkbox" value={isAdmin} onClick={() => handleClick()} class="checkbox" />
-  </label>
   <div className='text-center'>
   <h1 className='font-semibold'>Already a user? <span className="hover:font-bold cursor-pointer hover:text-blue-600" onClick={() => navigate('/login')}>Login here!</span></h1>
   </div>
