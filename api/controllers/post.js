@@ -1,64 +1,41 @@
+import mongoose from 'mongoose'
 import Post from '../models/Posts.js'
+import { httpError } from '../utils/httpError.js'
 
-export const createPost = async (req, res) => {
-  const newPost = new Post(req.body)
+// Only these fields can be written by a request.
+const FIELDS = ['img', 'title', 'shortDesc', 'body']
+const pick = (source = {}) =>
+  Object.fromEntries(
+    FIELDS.filter((f) => source[f] !== undefined).map((f) => {
+      if (typeof source[f] !== 'string') throw httpError(400, `${f} must be text`)
+      return [f, source[f]]
+    })
+  )
 
-  // Take the data from the body of the object and send it over to MongoDB
-
-  // Try catch block to test the response status for success or failure
-  try {
-    const savedPost = await newPost.save()
-    res.status(200).json(savedPost)
-    console.log('New post created!')
-  } catch (err) {
-    throw err
-  }
+const found = (post) => {
+  if (!post) throw httpError(404, 'Post not found')
+  return post
 }
 
+export const checkId = (req, res, next, id) =>
+  mongoose.isValidObjectId(id) ? next() : next(httpError(404, 'Post not found'))
+
+export const createPost = async (req, res) => res.status(201).json(await Post.create(pick(req.body)))
+
 export const updatePost = async (req, res) => {
-  try {
-    const updatedPost = await Post.findByIdAndUpdate(
-      req.params.id,
-      {
-        // $set is a MongoDB operator that replaces the value of a field with the specified value.
-        $set: req.body,
-      },
-      { new: true }
-    )
-    res.status(200).json(updatedPost)
-  } catch (err) {
-    throw err
-  }
+  const updated = await Post.findByIdAndUpdate(
+    req.params.id,
+    { $set: pick(req.body) },
+    { returnDocument: 'after', runValidators: true }
+  )
+  res.json(found(updated))
 }
 
 export const deletePost = async (req, res) => {
-  try {
-    await Post.deleteOne(
-      {
-        _id: req.params.id,
-      },
-      { new: true }
-    )
-    res.status(200).json('Post Deleted')
-  } catch (err) {
-    throw err
-  }
+  found(await Post.findByIdAndDelete(req.params.id))
+  res.json('Post Deleted')
 }
 
-export const getPosts = async (req, res) => {
-  try {
-    const post = await Post.find()
-    res.status(200).json(post)
-  } catch (err) {
-    throw err
-  }
-}
+export const getPosts = async (req, res) => res.json(await Post.find())
 
-export const getPostById = async (req, res) => {
-  try {
-    const post = await Post.findById(req.params.id)
-    res.status(200).json(post)
-  } catch (err) {
-    throw err
-  }
-}
+export const getPostById = async (req, res) => res.json(found(await Post.findById(req.params.id)))

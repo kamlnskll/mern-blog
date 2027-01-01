@@ -8,9 +8,9 @@ const EmailCapture = () => {
   // Email validation built into handle email submit
   const handleEmailSubmit = () => {
     if(validator.isEmail(email) && email !== ''){
-      console.log(email)
+      
     } else{
-      console.log('Please enter a valid email address.')
+      
     }
   }
 

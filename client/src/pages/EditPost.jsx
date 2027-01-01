@@ -20,20 +20,20 @@ const [body, setBody] = useState('')
 
   async function getPost(postId) {
     await axios
-      .get(`http://localhost:8080/api/posts/${postId}`, {
+      .get(`/api/posts/${postId}`, {
         headers: {
           'Authorization': `Bearer ${user}`
         }
       })
       .then((res) => {
-        console.log(res.data)
+        
         setPostsId(res.data._id)
         setImg(res.data.img)
         setTitle(res.data.title)
         setBody(res.data.body)
       })
       .catch((err) => {
-        console.log(err)
+        
       })
   }
 
@@ -43,15 +43,15 @@ async function editPost(postId){
   try {
 
  
-    await axios.put(`http://localhost:8080/api/posts/edit/${postId}`, {img: img, title: title, body: body}, {
+    await axios.put(`/api/posts/edit/${postId}`, {img: img, title: title, body: body}, {
       headers: {
         'Authorization': `Bearer ${user}`
       }
     }
     
     ).then((res) => {
-      console.log(res)
-      if (res.status = '200'){
+      
+      if (res.status === 200){
       window.alert('Post successfully edited!') 
       navigate('/admin')}
       else{
@@ -59,7 +59,7 @@ async function editPost(postId){
       }
     })
   } catch(error){
-console.log(error)
+
   }
   }
 

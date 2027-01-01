@@ -1,23 +1,10 @@
 import mongoose from 'mongoose'
-const { Schema } = mongoose
 
 const PostSchema = new mongoose.Schema({
-  img: {
-    type: String,
-  },
-  title: {
-    type: String,
-    // required: true,
-  },
-  shortDesc: {
-    string: String,
-  },
-  body: {
-    type: String,
-    // required: true,
-  },
+  img: { type: String, maxlength: 2048, match: /^https?:\/\// },
+  title: { type: String, required: true, maxlength: 200 },
+  shortDesc: { type: String, maxlength: 500 },
+  body: { type: String, required: true, maxlength: 50000 },
 })
-
-// Export the model using the schema function above
 
 export default mongoose.model('Post', PostSchema)
